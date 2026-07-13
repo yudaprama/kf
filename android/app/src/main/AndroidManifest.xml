@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required to reach the Ory Kratos public API over HTTPS. Debug builds
+         inject this automatically; release builds need it declared here. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="kawai"
         android:name="${applicationName}"
