@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'kratos/auth_controller.dart';
-import 'screens/home_screen.dart';
+import 'screens/chat_screen.dart';
 import 'screens/login_screen.dart';
 
 void main() {
@@ -61,7 +61,7 @@ class AuthGate extends StatelessWidget {
           case AuthStatus.unknown:
             return const _Splash();
           case AuthStatus.authenticated:
-            return HomeScreen(auth: auth);
+            return ChatScreen(auth: auth);
           case AuthStatus.unauthenticated:
             return LoginScreen(auth: auth);
         }

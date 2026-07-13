@@ -15,6 +15,15 @@ class AppConfig {
     defaultValue: 'https://backend.getkawai.com/.ory/kratos/public',
   );
 
+  /// Plano agent orchestrator (:8001, OpenAI-compatible). Chat completions are
+  /// sent here; auth is the Kratos session token in `X-Session-Token` (the edge
+  /// `plano-v1` rule validates it via Kratos whoami and injects the billing
+  /// actor). No API key needed.
+  static const String agentUrl = String.fromEnvironment(
+    'AGENT_URL',
+    defaultValue: 'https://agent.getkawai.com',
+  );
+
   /// Custom URL scheme for the native OIDC (social sign-in) deep-link callback.
   /// Must match the `<data android:scheme>` in AndroidManifest.xml and be listed
   /// (as [oidcCallbackUrl]) in Kratos `selfservice.allowed_return_urls`.
