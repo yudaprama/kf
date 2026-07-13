@@ -79,7 +79,9 @@ class _KratosFlowFormState extends State<KratosFlowForm> {
   }
 
   void _submit(KratosNode button) {
-    if (!_formKey.currentState!.validate()) return;
+    // OIDC buttons don't use the text fields, so skip form validation (otherwise
+    // empty email/password `required` checks would block social sign-in).
+    if (button.group != 'oidc' && !_formKey.currentState!.validate()) return;
     widget.onSubmit(_collect(buttonName: button.name, buttonValue: button.value));
   }
 

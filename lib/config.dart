@@ -14,4 +14,14 @@ class AppConfig {
     'KRATOS_URL',
     defaultValue: 'https://backend.getkawai.com/.ory/kratos/public',
   );
+
+  /// Custom URL scheme for the native OIDC (social sign-in) deep-link callback.
+  /// Must match the `<data android:scheme>` in AndroidManifest.xml and be listed
+  /// (as [oidcCallbackUrl]) in Kratos `selfservice.allowed_return_urls`.
+  static const String oidcCallbackScheme = 'kawai';
+
+  /// Full return_to URL Kratos redirects to after the browser OAuth handshake.
+  /// Kratos appends `?code=<return_to_code>` which we exchange for a session
+  /// token via `/sessions/token-exchange`.
+  static const String oidcCallbackUrl = 'kawai://oidc-callback';
 }

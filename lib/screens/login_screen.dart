@@ -4,6 +4,7 @@ import '../kratos/auth_controller.dart';
 import '../kratos/kratos_client.dart';
 import '../kratos/kratos_flow_form.dart';
 import '../kratos/kratos_models.dart';
+import '../kratos/oidc.dart';
 import 'register_screen.dart';
 
 /// Email/password (and whatever else the flow returns) login via a Kratos
@@ -44,9 +45,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit(Map<String, dynamic> values) async {
+    final isOidc = values.containsKey('provider');
     setState(() => _submitting = true);
     try {
-      final success = await _client.submitLogin(_flow!, values);
+      final success = isOidc
+          ? await completeOidc(client: _client, flow: _flow!, values: values)
+          : await _client.submitLogin(_flow!, values);
       await widget.auth.onAuthenticated(success);
       // AuthController notifies listeners → AuthGate swaps to Home.
     } on KratosFlowError catch (e) {

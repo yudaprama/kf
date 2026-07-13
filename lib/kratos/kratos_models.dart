@@ -15,6 +15,13 @@ class KratosFlow {
   String get id => raw['id'] as String? ?? '';
 
   KratosUi get ui => KratosUi(raw['ui'] as Map<String, dynamic>? ?? const {});
+
+  /// The "init" half of the native social-sign-in exchange code. Present only
+  /// when the flow was created with `return_session_token_exchange_code=true`.
+  /// Combined with the `code` from the deep-link callback, it's redeemed at
+  /// `/sessions/token-exchange` for a session token.
+  String get sessionTokenExchangeCode =>
+      raw['session_token_exchange_code'] as String? ?? '';
 }
 
 /// The `ui` block: the submit action URL, HTTP method, the list of form nodes,

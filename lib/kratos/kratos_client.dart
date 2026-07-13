@@ -54,21 +54,32 @@ class KratosClient {
 
   // --- Flow initialization -------------------------------------------------
 
+  // Login & registration flows are created with the native social-sign-in
+  // params so any OIDC button in the flow can be completed via the deep-link +
+  // token-exchange dance. They're harmless for password submits (Kratos returns
+  // the session token directly and ignores the exchange code).
   Future<KratosFlow> createLoginFlow({bool refresh = false}) =>
-      _createFlow('login', refresh: refresh);
+      _createFlow('login', query: {
+        if (refresh) 'refresh': 'true',
+        'return_session_token_exchange_code': 'true',
+        'return_to': AppConfig.oidcCallbackUrl,
+      });
 
-  Future<KratosFlow> createRegistrationFlow() => _createFlow('registration');
+  Future<KratosFlow> createRegistrationFlow() => _createFlow('registration', query: {
+        'return_session_token_exchange_code': 'true',
+        'return_to': AppConfig.oidcCallbackUrl,
+      });
 
   Future<KratosFlow> createSettingsFlow(String sessionToken) =>
       _createFlow('settings', sessionToken: sessionToken);
 
   Future<KratosFlow> _createFlow(
     String kind, {
-    bool refresh = false,
+    Map<String, String>? query,
     String? sessionToken,
   }) async {
-    final uri = Uri.parse('$_base/self-service/$kind/api')
-        .replace(queryParameters: refresh ? {'refresh': 'true'} : null);
+    final uri = Uri.parse('$_base/self-service/$kind/api').replace(
+        queryParameters: (query != null && query.isNotEmpty) ? query : null);
     final res = await _http.get(uri, headers: {
       'Accept': 'application/json',
       'X-Session-Token': ?sessionToken,
@@ -111,6 +122,49 @@ class KratosClient {
   ) async {
     final json = await _submit(flow.ui.action, values, sessionToken: sessionToken);
     return KratosFlow(json);
+  }
+
+  /// Submits an OIDC (social sign-in) method on a native flow. Kratos can't
+  /// complete OAuth in-API, so it replies **422** with `redirect_browser_to` —
+  /// the provider consent URL. Returns that URL for the caller to open in a
+  /// browser/ASWebAuthenticationSession. [values] should carry the provider,
+  /// e.g. `{'provider': 'google', 'method': 'oidc'}`.
+  Future<String> submitOidc(KratosFlow flow, Map<String, dynamic> values) async {
+    final res = await _http.post(
+      Uri.parse(flow.ui.action),
+      headers: _jsonHeaders,
+      body: jsonEncode(values),
+    );
+    if (res.statusCode == 422) {
+      final url = _decode(res.body)['redirect_browser_to'] as String?;
+      if (url == null || url.isEmpty) {
+        throw KratosException('Social sign-in did not return a redirect URL.');
+      }
+      return url;
+    }
+    // Already-linked identity may log in straight away (200) — but our UI
+    // expects the redirect path, so treat anything else as an error/flow reset.
+    if (res.statusCode == 400) {
+      throw KratosFlowError(KratosFlow(_decode(res.body)));
+    }
+    throw KratosException('Social sign-in failed (${res.statusCode}).');
+  }
+
+  /// Redeems the two halves of the exchange code for a session token:
+  /// [initCode] from the flow init, [returnToCode] (`code`) from the deep-link
+  /// callback. See Ory native social sign-in.
+  Future<KratosLoginSuccess> exchangeToken({
+    required String initCode,
+    required String returnToCode,
+  }) async {
+    final uri = Uri.parse('$_base/sessions/token-exchange').replace(
+      queryParameters: {'init_code': initCode, 'return_to_code': returnToCode},
+    );
+    final res = await _http.get(uri, headers: {'Accept': 'application/json'});
+    if (res.statusCode != 200) {
+      throw KratosException('Token exchange failed (${res.statusCode}).');
+    }
+    return KratosLoginSuccess.fromJson(_decode(res.body));
   }
 
   Future<Map<String, dynamic>> _submit(

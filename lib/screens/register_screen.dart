@@ -4,6 +4,7 @@ import '../kratos/auth_controller.dart';
 import '../kratos/kratos_client.dart';
 import '../kratos/kratos_flow_form.dart';
 import '../kratos/kratos_models.dart';
+import '../kratos/oidc.dart';
 
 /// Registration via a Kratos native flow. Because kratos.yaml runs the
 /// `session` hook after password registration, a successful submit returns a
@@ -44,9 +45,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _submit(Map<String, dynamic> values) async {
+    final isOidc = values.containsKey('provider');
     setState(() => _submitting = true);
     try {
-      final success = await _client.submitRegistration(_flow!, values);
+      final success = isOidc
+          ? await completeOidc(client: _client, flow: _flow!, values: values)
+          : await _client.submitRegistration(_flow!, values);
       if (success.sessionToken.isEmpty) {
         // No session hook (e.g. verification required first) — send to login.
         if (!mounted) return;
