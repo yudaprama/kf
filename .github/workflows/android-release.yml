@@ -1,0 +1,85 @@
+name: Android build & Play internal
+
+# Every push to the default branch builds a release APK (downloadable artifact
+# for immediate sideload) and — once PLAY_UPLOAD_ENABLED is set — a signed AAB
+# uploaded to the Play Store internal testing track.
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.6
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Only write signing material when Play upload is enabled. Without it the
+      # release build falls back to debug signing (see build.gradle.kts) — the
+      # APK is still installable for sideload testing, just not Play-eligible.
+      - name: Configure release signing
+        if: ${{ vars.PLAY_UPLOAD_ENABLED == 'true' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+          cat > android/key.properties <<EOF
+          storeFile=$RUNNER_TEMP/upload-keystore.jks
+          storePassword=$STORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+
+      # Play requires a strictly increasing versionCode per upload. Derive it
+      # from the run number with an offset so CI builds always clear any early
+      # manual uploads (versionCode 1, 2, ...).
+      - name: Compute version code
+        id: vcode
+        run: echo "code=$(( 1000 + ${{ github.run_number }} ))" >> "$GITHUB_OUTPUT"
+
+      - name: Build release APK (sideload artifact)
+        run: flutter build apk --release --build-number=${{ steps.vcode.outputs.code }}
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kawai-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Build release App Bundle (AAB)
+        if: ${{ vars.PLAY_UPLOAD_ENABLED == 'true' }}
+        run: flutter build appbundle --release --build-number=${{ steps.vcode.outputs.code }}
+
+      - name: Upload to Play Store (internal track)
+        if: ${{ vars.PLAY_UPLOAD_ENABLED == 'true' }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.getkawai.kawai
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
