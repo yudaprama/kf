@@ -35,6 +35,12 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # Ory Kratos integration: native API flows over HTTP + secure session-token
+  # storage. We hand-roll the client (mirroring the web/ SPA's approach) rather
+  # than pulling the heavy generated ory_client SDK.
+  http: ^1.2.2
+  flutter_secure_storage: ^9.2.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
