@@ -1,0 +1,19 @@
+.github/workflows/android-release.yml
+  s_bbaa14d1bbe4df::t_c72ef72f7a6f22 3-6,38-41,43,50-54,62,82,85-94,96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "ef15a634c8530af4536062908fd626f115beecb7",
+  "prompts": {},
+  "sessions": {
+    "s_bbaa14d1bbe4df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "444e38ce-3ead-4fd0-8343-95a4f67d6936",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "yudaprama <yudhaprama@icloud.com>"
+    }
+  }
+}
