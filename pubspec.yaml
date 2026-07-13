@@ -39,7 +39,7 @@ dependencies:
   # storage. We hand-roll the client (mirroring the web/ SPA's approach) rather
   # than pulling the heavy generated ory_client SDK.
   http: ^1.2.2
-  flutter_secure_storage: ^9.2.2
+  flutter_secure_storage: ^10.3.1
 
 dev_dependencies:
   flutter_test:
