@@ -1,8 +1,9 @@
 name: Android build & Play internal
 
-# Every push to the default branch builds a release APK (downloadable artifact
-# for immediate sideload) and — once PLAY_UPLOAD_ENABLED is set — a signed AAB
-# uploaded to the Play Store internal testing track.
+# Every push to the default branch builds a release APK (sideload artifact) and,
+# when the signing secrets are present, a release-signed AAB (artifact for the
+# first manual Play upload). Once PLAY_UPLOAD_ENABLED is set, the AAB is also
+# uploaded to the Play Store internal testing track automatically.
 on:
   push:
     branches: [master, main]
@@ -34,17 +35,23 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # Only write signing material when Play upload is enabled. Without it the
-      # release build falls back to debug signing (see build.gradle.kts) — the
-      # APK is still installable for sideload testing, just not Play-eligible.
+      # Write signing material whenever the keystore secret exists (independent
+      # of Play upload). Emits signed=true so later steps produce a release-signed
+      # AAB. Without the secret the release build falls back to debug signing —
+      # the APK is still sideload-installable.
       - name: Configure release signing
-        if: ${{ vars.PLAY_UPLOAD_ENABLED == 'true' }}
+        id: signing
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "No keystore secret set — release will be debug-signed."
+            exit 0
+          fi
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
           cat > android/key.properties <<EOF
           storeFile=$RUNNER_TEMP/upload-keystore.jks
@@ -52,6 +59,7 @@ jobs:
           keyAlias=$KEY_ALIAS
           keyPassword=$KEY_PASSWORD
           EOF
+          echo "signed=true" >> "$GITHUB_OUTPUT"
 
       # Play requires a strictly increasing versionCode per upload. Derive it
       # from the run number with an offset so CI builds always clear any early
@@ -71,11 +79,21 @@ jobs:
           if-no-files-found: error
 
       - name: Build release App Bundle (AAB)
-        if: ${{ vars.PLAY_UPLOAD_ENABLED == 'true' }}
+        if: ${{ steps.signing.outputs.signed == 'true' }}
         run: flutter build appbundle --release --build-number=${{ steps.vcode.outputs.code }}
 
+      # Signed AAB artifact — download this for the FIRST manual upload to the
+      # Play Console internal track.
+      - name: Upload AAB artifact
+        if: ${{ steps.signing.outputs.signed == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: kawai-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
       - name: Upload to Play Store (internal track)
-        if: ${{ vars.PLAY_UPLOAD_ENABLED == 'true' }}
+        if: ${{ steps.signing.outputs.signed == 'true' && vars.PLAY_UPLOAD_ENABLED == 'true' }}
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
