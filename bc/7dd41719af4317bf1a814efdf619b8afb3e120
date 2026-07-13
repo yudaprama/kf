@@ -1,0 +1,25 @@
+android/app/build.gradle.kts
+  s_bbaa14d1bbe4df::t_992b0f361cae6a 1-3,10-17
+  s_bbaa14d1bbe4df::t_8e07aa958f4c28 41-51,54-60
+  s_bbaa14d1bbe4df::t_5374ac2b2e0269 18-19
+.github/workflows/android-release.yml
+  s_bbaa14d1bbe4df::t_3e563aa51b0bbd 75
+  s_bbaa14d1bbe4df::t_44b8a4bff53bc9 1-55,63,65-74,76-85
+  s_bbaa14d1bbe4df::t_d9d73d0fa241cd 56-62,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "bc7dd41719af4317bf1a814efdf619b8afb3e120",
+  "prompts": {},
+  "sessions": {
+    "s_bbaa14d1bbe4df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "444e38ce-3ead-4fd0-8343-95a4f67d6936",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "yudaprama <yudhaprama@icloud.com>"
+    }
+  }
+}
