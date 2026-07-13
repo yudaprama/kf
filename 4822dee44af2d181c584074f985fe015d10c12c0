@@ -1,0 +1,60 @@
+macos/Runner/Release.entitlements
+  s_bbaa14d1bbe4df::t_a56a0b0a1084cd 7-12
+lib/screens/register_screen.dart
+  s_bbaa14d1bbe4df::t_94cfd9508b2963 1-112
+lib/kratos/session_store.dart
+  s_bbaa14d1bbe4df::t_0bb206c08853d4 1-9,13,15-25
+  s_bbaa14d1bbe4df::t_efe2d8b5f15d3f 10-12,14
+lib/kratos/kratos_models.dart
+  s_bbaa14d1bbe4df::t_f461b59a09e010 1-143
+lib/screens/login_screen.dart
+  s_bbaa14d1bbe4df::t_e9fcea7e3c98a8 1-131
+linux/flutter/generated_plugin_registrant.cc
+  s_bbaa14d1bbe4df::t_d8fd33ba491230 9,12-14
+lib/config.dart
+  s_bbaa14d1bbe4df::t_93eee12ba2498f 1-17
+macos/Runner/DebugProfile.entitlements
+  s_bbaa14d1bbe4df::t_610c3389ae437c 11-16
+windows/flutter/generated_plugins.cmake
+  s_bbaa14d1bbe4df::t_d8fd33ba491230 6,10
+lib/kratos/auth_controller.dart
+  s_bbaa14d1bbe4df::t_80e1fe901d4cf7 1-82
+windows/flutter/generated_plugin_registrant.cc
+  s_bbaa14d1bbe4df::t_d8fd33ba491230 9,12-13
+lib/kratos/kratos_flow_form.dart
+  s_bbaa14d1bbe4df::t_e89c1e769564b6 1-209
+macos/Flutter/GeneratedPluginRegistrant.swift
+  s_bbaa14d1bbe4df::t_d8fd33ba491230 8,11
+android/app/src/main/AndroidManifest.xml
+  s_bbaa14d1bbe4df::t_2e0b2708dbb2ce 2-4
+lib/kratos/kratos_client.dart
+  s_bbaa14d1bbe4df::t_012c437ed3e51d 74-75
+  s_bbaa14d1bbe4df::t_d80f537fbf0d2e 1-73,76-124,126-179
+  s_bbaa14d1bbe4df::t_b7f3be0d8b9b43 125
+linux/flutter/generated_plugins.cmake
+  s_bbaa14d1bbe4df::t_d8fd33ba491230 6,10
+lib/screens/home_screen.dart
+  s_bbaa14d1bbe4df::t_0ba30c67dec094 1-89
+lib/main.dart
+  s_bbaa14d1bbe4df::t_64a7faceb153ef 3-6,8-15,18-33,38,40-41,43,48-51,53,56-70,73-74,78
+test/widget_test.dart
+  s_bbaa14d1bbe4df::t_0d22a840493044 1-2,10-11,13-14
+pubspec.lock
+  s_bbaa14d1bbe4df::t_b58dbc307d5409 4-11,44-51,60-67,84-99,113-160,166-210,243-250,275-290,299-378,432-439,456-487,490
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "4822dee44af2d181c584074f985fe015d10c12c0",
+  "prompts": {},
+  "sessions": {
+    "s_bbaa14d1bbe4df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "444e38ce-3ead-4fd0-8343-95a4f67d6936",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "yudaprama <yudhaprama@icloud.com>"
+    }
+  }
+}
