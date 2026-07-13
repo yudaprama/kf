@@ -1,0 +1,29 @@
+lib/agent/chat_controller.dart
+  s_bbaa14d1bbe4df::t_e776a4531dc978 1-15,18,20-88
+  s_bbaa14d1bbe4df::t_7f438891df5cbc 16-17,19
+lib/config.dart
+  s_bbaa14d1bbe4df::t_dbeedea2b710cf 18-26
+lib/screens/chat_screen.dart
+  s_bbaa14d1bbe4df::t_01470c64db5408 1-228
+lib/agent/agent_client.dart
+  s_bbaa14d1bbe4df::t_2da6a2bf6519cb 1-98
+lib/main.dart
+  s_bbaa14d1bbe4df::t_762d84818196b1 4
+  s_bbaa14d1bbe4df::t_263670b507d627 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "a33fb726e0fc056b10da694f20b514a70448b907",
+  "prompts": {},
+  "sessions": {
+    "s_bbaa14d1bbe4df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "444e38ce-3ead-4fd0-8343-95a4f67d6936",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "yudaprama <yudhaprama@icloud.com>"
+    }
+  }
+}
