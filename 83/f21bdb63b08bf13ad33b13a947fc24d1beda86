@@ -1,0 +1,50 @@
+macos/Flutter/GeneratedPluginRegistrant.swift
+  s_bbaa14d1bbe4df::t_fa1c104dab3904 8,10-12,15,17-19
+lib/kratos/oidc.dart
+  s_bbaa14d1bbe4df::t_5750c9282146bf 1-52
+lib/kratos/kratos_models.dart
+  s_bbaa14d1bbe4df::t_5195f68d7b74c3 18-24
+lib/config.dart
+  s_bbaa14d1bbe4df::t_372d5ad9fe9b8f 17-26
+lib/screens/register_screen.dart
+  s_bbaa14d1bbe4df::t_b7b284f90f017c 48,51-53
+  s_bbaa14d1bbe4df::t_b7ecdbd1312f88 7
+pubspec.yaml
+  s_bbaa14d1bbe4df::t_c011f0a0df39b0 43-45
+lib/kratos/kratos_client.dart
+  s_bbaa14d1bbe4df::t_46e622974f3451 57-60,62-66,68-71,78,81-82
+  s_bbaa14d1bbe4df::t_0dab569b545581 127-169
+android/app/src/main/AndroidManifest.xml
+  s_bbaa14d1bbe4df::t_6cfeb6af8fba3a 36-50
+lib/screens/login_screen.dart
+  s_bbaa14d1bbe4df::t_20ece3edef07e3 7
+  s_bbaa14d1bbe4df::t_b3c64dc7c7f751 48,51-53
+lib/kratos/kratos_flow_form.dart
+  s_bbaa14d1bbe4df::t_1aea4822b60ff3 82-84
+linux/flutter/generated_plugins.cmake
+  s_bbaa14d1bbe4df::t_fa1c104dab3904 6,8-9
+windows/flutter/generated_plugin_registrant.cc
+  s_bbaa14d1bbe4df::t_fa1c104dab3904 9,11-12,15-16,19-22
+linux/flutter/generated_plugin_registrant.cc
+  s_bbaa14d1bbe4df::t_fa1c104dab3904 9,11-12,15-17,21-26
+windows/flutter/generated_plugins.cmake
+  s_bbaa14d1bbe4df::t_fa1c104dab3904 6,8-9
+pubspec.lock
+  s_bbaa14d1bbe4df::t_7d2a7812cb9c0e 76-83,174-189,464-527,560-567,586
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "83f21bdb63b08bf13ad33b13a947fc24d1beda86",
+  "prompts": {},
+  "sessions": {
+    "s_bbaa14d1bbe4df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "444e38ce-3ead-4fd0-8343-95a4f67d6936",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "yudaprama <yudhaprama@icloud.com>"
+    }
+  }
+}
