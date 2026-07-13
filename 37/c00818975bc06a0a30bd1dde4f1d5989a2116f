@@ -1,0 +1,19 @@
+pubspec.yaml
+  s_bbaa14d1bbe4df::t_1b24df1039a58a 38-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.12",
+  "base_commit_sha": "37c00818975bc06a0a30bd1dde4f1d5989a2116f",
+  "prompts": {},
+  "sessions": {
+    "s_bbaa14d1bbe4df": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "444e38ce-3ead-4fd0-8343-95a4f67d6936",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "yudaprama <yudhaprama@icloud.com>"
+    }
+  }
+}
