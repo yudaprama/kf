@@ -1,0 +1,61 @@
+lib/config.dart
+  s_ffc353cf1ea2ee::t_54864379ebbc2b 36,46,50
+  s_ffc353cf1ea2ee::t_b3384f8f33d655 37-45,47-49
+lib/logging.dart
+  s_ffc353cf1ea2ee::t_a494cfaf6fd6ef 1-2,5-12,15-16,20,22-23,26-28,30-31,52,57,64-71,73-79,81-102
+  s_ffc353cf1ea2ee::t_ae4383f1a75599 47-48
+  s_ffc353cf1ea2ee::t_b5efafed7d151d 3-4
+  s_ffc353cf1ea2ee::t_4797818af03746 13-14,17-19,21,24-25,29,32-46,49-51,53-56,80
+  s_ffc353cf1ea2ee::t_8e844bf495073c 58-63,72
+lib/agent/chat_controller.dart
+  s_ffc353cf1ea2ee::t_8decc425975262 38,46,64,66-67,69,71,75,77
+  s_ffc353cf1ea2ee::t_faf8fd9b503726 4
+lib/kratos/auth_controller.dart
+  s_ffc353cf1ea2ee::t_87ea8f943962a4 30,41,45-46,48,61,67,71,73,79
+  s_ffc353cf1ea2ee::t_0860fddc31cea5 40
+  s_ffc353cf1ea2ee::t_4da70616f4e16d 60
+  s_ffc353cf1ea2ee::t_f7c6aa496087c7 3
+.github/workflows/android-release.yml
+  s_ffc353cf1ea2ee::t_4af8618524ca39 19,24
+  s_ffc353cf1ea2ee::t_104b276816515d 89
+  s_ffc353cf1ea2ee::t_096d09dbcf1fe5 20-23
+  s_ffc353cf1ea2ee::t_d2c3d4ac286af1 78
+lib/agent/agent_client.dart
+  s_ffc353cf1ea2ee::t_09749987bb193e 6
+  s_ffc353cf1ea2ee::t_73e54b468308d4 48-50,56
+lib/kratos/oidc.dart
+  s_ffc353cf1ea2ee::t_83328b82023494 25,31,41-42,44-46,52,56
+  s_ffc353cf1ea2ee::t_d45a05641678e6 5
+lib/kratos/kratos_client.dart
+  s_ffc353cf1ea2ee::t_86baac36467cf8 241-242
+  s_ffc353cf1ea2ee::t_bf9eac9e876b04 6
+  s_ffc353cf1ea2ee::t_43c23e49f364b7 136,145,148,154,157
+  s_ffc353cf1ea2ee::t_07523a46733e53 173,176
+  s_ffc353cf1ea2ee::t_30307d3a2c8ad2 196,201,204
+  s_ffc353cf1ea2ee::t_d1e82441ab7907 89,92
+  s_ffc353cf1ea2ee::t_4b07061a9eee03 219
+pubspec.yaml
+  s_ffc353cf1ea2ee::t_64121bac7d05c8 47-50
+lib/main.dart
+  s_ffc353cf1ea2ee::t_aacb10eacda74b 35
+  s_ffc353cf1ea2ee::t_a89e043c38fcb2 9
+  s_ffc353cf1ea2ee::t_0f3eeba6f59345 4,10
+pubspec.lock
+  s_ffc353cf1ea2ee::t_3dfa6a66eeea70 275-282
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.13",
+  "base_commit_sha": "f24982ebd23b298cab3fd407b2a29e6cdae82463",
+  "prompts": {},
+  "sessions": {
+    "s_ffc353cf1ea2ee": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_0a42d54cdffe1DBV3tc6HikRUh",
+        "model": "glm-5.2"
+      },
+      "human_author": "yudaprama <yudhaprama@icloud.com>"
+    }
+  }
+}
