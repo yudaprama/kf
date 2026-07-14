@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../logging.dart';
 
 class AgentException implements Exception {
   AgentException(this.message, {this.status});
@@ -44,11 +45,15 @@ class AgentClient {
     final resp = await _http.send(req);
     if (resp.statusCode != 200) {
       final body = await resp.stream.bytesToString();
+      log.w('Agent: stream request failed (${resp.statusCode})', null, null, {
+        'status': '${resp.statusCode}',
+      });
       throw AgentException(
         _friendly(resp.statusCode, body),
         status: resp.statusCode,
       );
     }
+    log.d('Agent: stream connected, reading deltas');
 
     final lines =
         resp.stream.transform(utf8.decoder).transform(const LineSplitter());

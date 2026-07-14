@@ -16,6 +16,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Grafana Cloud basic-auth for remote log shipping (instanceId:apiToken).
+      # Consumed in lib/logging.dart via --dart-define below. The Loki push URL
+      # itself is baked as AppConfig.lokiUrl default. NOTE: this ships inside the
+      # APK/AAB — use a dedicated, write-only access-policy token.
+      LOKI_BASIC_AUTH: ${{ secrets.LOKI_BASIC_AUTH }}
     steps:
       - uses: actions/checkout@v4
 
@@ -69,7 +75,7 @@ jobs:
         run: echo "code=$(( 1000 + ${{ github.run_number }} ))" >> "$GITHUB_OUTPUT"
 
       - name: Build release APK (sideload artifact)
-        run: flutter build apk --release --build-number=${{ steps.vcode.outputs.code }}
+        run: flutter build apk --release --build-number=${{ steps.vcode.outputs.code }} --dart-define=LOKI_BASIC_AUTH="$LOKI_BASIC_AUTH"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -80,7 +86,7 @@ jobs:
 
       - name: Build release App Bundle (AAB)
         if: ${{ steps.signing.outputs.signed == 'true' }}
-        run: flutter build appbundle --release --build-number=${{ steps.vcode.outputs.code }}
+        run: flutter build appbundle --release --build-number=${{ steps.vcode.outputs.code }} --dart-define=LOKI_BASIC_AUTH="$LOKI_BASIC_AUTH"
 
       # Signed AAB artifact — download this for the FIRST manual upload to the
       # Play Console internal track.

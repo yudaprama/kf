@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../kratos/auth_controller.dart';
+import '../logging.dart';
 import 'agent_client.dart';
 
 class ChatMessage {
@@ -34,6 +35,7 @@ class ChatController extends ChangeNotifier {
 
     final token = _auth.token;
     if (token == null) {
+      log.w('Chat: send attempted without a session token');
       error = 'You are not signed in.';
       notifyListeners();
       return;
@@ -41,6 +43,7 @@ class ChatController extends ChangeNotifier {
 
     error = null;
     messages.add(ChatMessage(role: 'user', content: trimmed));
+    log.i('Chat: sending message (${trimmed.length} chars)');
 
     // Snapshot the history to send BEFORE adding the empty assistant slot.
     final payload =
@@ -58,15 +61,20 @@ class ChatController extends ChangeNotifier {
         notifyListeners();
       }
       if (assistant.content.isEmpty) {
+        log.w('Chat: assistant returned an empty response');
         assistant.content = '(no response)';
+      } else {
+        log.i('Chat: turn complete (${assistant.content.length} chars)');
       }
-    } on AgentException catch (e) {
+    } on AgentException catch (e, st) {
       error = e.message;
+      log.e('Chat: agent error (${e.status})', e, st);
       if (assistant.content.isEmpty) messages.remove(assistant);
       // Session died — bounce to login so the user can re-auth.
       if (e.status == 401) await _auth.logout();
-    } catch (_) {
+    } catch (e, st) {
       error = 'Something went wrong. Please try again.';
+      log.e('Chat: unexpected error', e, st);
       if (assistant.content.isEmpty) messages.remove(assistant);
     } finally {
       sending = false;

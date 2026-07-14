@@ -44,6 +44,10 @@ dependencies:
   # macOS) / Custom Tabs (Android) and captures the `kawai://` deep-link callback.
   flutter_web_auth_2: ^4.1.0
 
+  # Structured logging with optional remote shipping to a Grafana Loki server.
+  # Ships logs locally (pretty console) always, and to Loki when LOKI_URL is set.
+  loki_logger: ^1.2.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

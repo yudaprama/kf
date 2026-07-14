@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'kratos/auth_controller.dart';
+import 'logging.dart';
 import 'screens/chat_screen.dart';
 import 'screens/login_screen.dart';
 
 void main() {
+  initLogging();
+  log.i('Kawai starting');
   runApp(const KawaiApp());
 }
 
@@ -29,6 +32,7 @@ class _KawaiAppState extends State<KawaiApp> {
   @override
   void dispose() {
     _auth.dispose();
+    disposeLogging();
     super.dispose();
   }
 

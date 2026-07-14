@@ -33,4 +33,19 @@ class AppConfig {
   /// Kratos appends `?code=<return_to_code>` which we exchange for a session
   /// token via `/sessions/token-exchange`.
   static const String oidcCallbackUrl = 'kawai://oidc-callback';
+
+  /// Grafana Cloud Loki push endpoint. Baked as the default (matching
+  /// [kratosUrl]/[agentUrl]); override for a different environment with
+  /// `--dart-define=LOKI_URL=https://...`. Remote shipping only activates when
+  /// [lokiBasicAuth] is also set (see [logging]), so local dev stays
+  /// console-only even though this default is populated.
+  static const String lokiUrl = String.fromEnvironment(
+    'LOKI_URL',
+    defaultValue: 'https://logs-prod-032.grafana.net/loki/api/v1/push',
+  );
+
+  /// Grafana Cloud basic-auth for Loki, as `instanceId:apiToken` (e.g.
+  /// `1639863:glc_…`). Set via `--dart-define=LOKI_BASIC_AUTH=...` at build
+  /// time — never commit this. Required for remote shipping to activate.
+  static const String lokiBasicAuth = String.fromEnvironment('LOKI_BASIC_AUTH');
 }

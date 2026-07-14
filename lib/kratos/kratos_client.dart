@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../logging.dart';
 import 'kratos_models.dart';
 
 /// Recoverable flow error: Kratos rejected a submit (400) and handed back the
@@ -85,8 +86,10 @@ class KratosClient {
       'X-Session-Token': ?sessionToken,
     });
     if (res.statusCode != 200) {
+      log.w('Kratos: start $kind flow failed (${res.statusCode})');
       throw KratosException('Failed to start $kind flow (${res.statusCode})');
     }
+    log.d('Kratos: $kind flow started');
     return KratosFlow(_decode(res.body));
   }
 
@@ -130,6 +133,7 @@ class KratosClient {
   /// browser/ASWebAuthenticationSession. [values] should carry the provider,
   /// e.g. `{'provider': 'google', 'method': 'oidc'}`.
   Future<String> submitOidc(KratosFlow flow, Map<String, dynamic> values) async {
+    log.d('Kratos: submitting OIDC ${values['provider']}');
     final res = await _http.post(
       Uri.parse(flow.ui.action),
       headers: _jsonHeaders,
@@ -138,15 +142,19 @@ class KratosClient {
     if (res.statusCode == 422) {
       final url = _decode(res.body)['redirect_browser_to'] as String?;
       if (url == null || url.isEmpty) {
+        log.w('Kratos: OIDC 422 missing redirect_browser_to');
         throw KratosException('Social sign-in did not return a redirect URL.');
       }
+      log.i('Kratos: OIDC redirect obtained');
       return url;
     }
     // Already-linked identity may log in straight away (200) — but our UI
     // expects the redirect path, so treat anything else as an error/flow reset.
     if (res.statusCode == 400) {
+      log.w('Kratos: OIDC submit rejected with flow error');
       throw KratosFlowError(KratosFlow(_decode(res.body)));
     }
+    log.w('Kratos: OIDC submit failed (${res.statusCode})');
     throw KratosException('Social sign-in failed (${res.statusCode}).');
   }
 
@@ -162,8 +170,10 @@ class KratosClient {
     );
     final res = await _http.get(uri, headers: {'Accept': 'application/json'});
     if (res.statusCode != 200) {
+      log.w('Kratos: token exchange failed (${res.statusCode})');
       throw KratosException('Token exchange failed (${res.statusCode}).');
     }
+    log.i('Kratos: token exchange succeeded');
     return KratosLoginSuccess.fromJson(_decode(res.body));
   }
 
@@ -183,12 +193,15 @@ class KratosClient {
     if (res.statusCode == 200) return _decode(res.body);
     // 400: validation / credential errors — re-render the returned flow.
     if (res.statusCode == 400) {
+      log.w('Kratos: submit rejected (${res.statusCode}), flow error');
       throw KratosFlowError(KratosFlow(_decode(res.body)));
     }
     // 410 / 404: flow expired or gone; 403: needs higher AAL / re-auth.
     if (res.statusCode == 410 || res.statusCode == 404) {
+      log.w('Kratos: submit failed (${res.statusCode}), flow expired');
       throw KratosException('This form expired. Please try again.');
     }
+    log.w('Kratos: submit failed (${res.statusCode})');
     throw KratosException('Request failed (${res.statusCode}).');
   }
 
@@ -203,6 +216,7 @@ class KratosClient {
     );
     if (res.statusCode == 401) return null;
     if (res.statusCode != 200) {
+      log.w('Kratos: whoami failed (${res.statusCode})');
       throw KratosException('whoami failed (${res.statusCode}).');
     }
     return KratosSession(_decode(res.body));
@@ -224,7 +238,8 @@ class KratosClient {
   Map<String, dynamic> _decode(String body) {
     try {
       return jsonDecode(body) as Map<String, dynamic>;
-    } catch (_) {
+    } catch (e, st) {
+      log.e('Kratos: failed to decode response body', e, st);
       throw KratosException('Unexpected response from server.');
     }
   }
