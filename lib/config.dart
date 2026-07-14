@@ -24,6 +24,16 @@ class AppConfig {
     defaultValue: 'https://agent.getkawai.com',
   );
 
+  /// Ory Oathkeeper edge (:4455) fronting pREST — chat persistence (sessions +
+  /// messages CRUD) goes here. This is the SAME edge as [kratosUrl], just a
+  /// different path prefix (`/kawai/public/<table>`). Auth is the Kratos session
+  /// token in `X-Session-Token` (the `prest-*` edge rules validate it via Kratos
+  /// whoami and inject `X-User-Id`). No cookie, no API key.
+  static const String backendUrl = String.fromEnvironment(
+    'BACKEND_URL',
+    defaultValue: 'https://backend.getkawai.com',
+  );
+
   /// Custom URL scheme for the native OIDC (social sign-in) deep-link callback.
   /// Must match the `<data android:scheme>` in AndroidManifest.xml and be listed
   /// (as [oidcCallbackUrl]) in Kratos `selfservice.allowed_return_urls`.

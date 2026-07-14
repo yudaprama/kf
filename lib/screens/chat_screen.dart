@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_smooth_markdown/flutter_smooth_markdown.dart';
 
 import '../agent/chat_controller.dart';
 import '../kratos/auth_controller.dart';
+import 'conversations_screen.dart';
 import 'home_screen.dart';
 
 /// The authenticated landing screen: a streaming chat against the agent
@@ -69,12 +71,19 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Kawai'),
+        leading: IconButton(
+          tooltip: 'Conversations',
+          icon: const Icon(Icons.menu),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => ConversationsScreen(chat: _chat)),
+          ),
+        ),
         actions: [
           if (_chat.messages.isNotEmpty)
             IconButton(
               tooltip: 'New chat',
               icon: const Icon(Icons.add_comment_outlined),
-              onPressed: _chat.sending ? null : _chat.clear,
+              onPressed: _chat.sending ? null : _chat.newChat,
             ),
           IconButton(
             tooltip: 'Profile',
@@ -92,6 +101,9 @@ class _ChatScreenState extends State<ChatScreen> {
               child: AnimatedBuilder(
                 animation: _chat,
                 builder: (context, _) {
+                  if (_chat.loading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
                   if (_chat.messages.isEmpty) return const _EmptyState();
                   return ListView.builder(
                     controller: _scroll,
@@ -164,7 +176,18 @@ class _Bubble extends StatelessWidget {
                 height: 20,
                 child: CircularProgressIndicator(strokeWidth: 2, color: fg),
               )
-            : SelectableText(message.content, style: TextStyle(color: fg)),
+            // User turns are plain text (typed as-is, on the primary color).
+            // Assistant turns are rendered as markdown — the content string grows
+            // as tokens stream in, and SmoothMarkdown re-parses it each rebuild
+            // (its parse cache keeps that cheap). It's a pure renderer, so it
+            // doesn't fight the streaming our ChatController already drives.
+            : isUser
+                ? SelectableText(message.content, style: TextStyle(color: fg))
+                : SmoothMarkdown(
+                    data: message.content,
+                    selectable: true,
+                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)),
+                  ),
       ),
     );
   }

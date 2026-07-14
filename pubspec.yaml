@@ -48,6 +48,14 @@ dependencies:
   # Ships logs locally (pretty console) always, and to Loki when LOKI_URL is set.
   loki_logger: ^1.2.0
 
+  # Markdown rendering for streamed assistant replies (code blocks, tables, math).
+  # Local fork so we can patch it (nested repo at ./flutter-smooth-markdown/). It's
+  # a pure renderer — our ChatController already owns the streaming, so we just
+  # feed SmoothMarkdown the growing content string on each rebuild.
+  # NOTE: path dep — other machines/CI need this dir present (see KAWAI_MOBILE.md).
+  flutter_smooth_markdown:
+    path: flutter-smooth-markdown
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
